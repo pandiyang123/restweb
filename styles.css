@@ -1,0 +1,793 @@
+/* ==========================================================================
+   Olive & Tide — Coastal Mediterranean Kitchen
+   Ex.07 Restaurant Website Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-page: #f7faf9;
+  --bg-soft: #eaf1ee;
+  --bg-white: #ffffff;
+  --navy: #102a43;
+  --navy-light: #243b53;
+  --olive: #4d7c4f;
+  --olive-soft: #e6f0e6;
+  --coral: #d96b43;
+  --coral-hover: #be5530;
+  --coral-soft: #fbece6;
+  --text-main: #182b3a;
+  --text-muted: #526575;
+  --border-light: #d9e4e0;
+  --shadow-soft: 0 8px 24px rgba(16, 42, 67, 0.06);
+  --shadow-hover: 0 16px 36px rgba(16, 42, 67, 0.11);
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --container: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-main);
+  line-height: 1.65;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, .logo-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  line-height: 1.15;
+  color: var(--navy);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrap {
+  width: min(92%, var(--container));
+  margin-inline: auto;
+}
+
+/* ---------- Top Navigation (Light Coastal Bar) ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(247, 250, 249, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 0;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.logo-badge {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--navy);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.logo-title {
+  font-size: 1.55rem;
+  font-weight: 700;
+  display: block;
+}
+
+.logo-tag {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--olive);
+  font-weight: 700;
+  display: block;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 1.65rem;
+  flex-wrap: wrap;
+}
+
+.nav-menu a {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 0.4rem 0;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.nav-menu a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: var(--coral);
+  transition: width 0.25s ease;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+  color: var(--navy);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+  width: 100%;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.82rem 1.7rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.93rem;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-coral {
+  background: var(--coral);
+  color: #fff;
+}
+
+.btn-coral:hover {
+  background: var(--coral-hover);
+}
+
+.btn-navy {
+  background: var(--navy);
+  color: #fff;
+}
+
+.btn-navy:hover {
+  background: var(--navy-light);
+}
+
+.btn-outline {
+  border-color: var(--navy);
+  color: var(--navy);
+  background: transparent;
+}
+
+.btn-outline:hover {
+  background: var(--navy);
+  color: #fff;
+}
+
+/* ---------- Split Coastal Hero ---------- */
+.split-hero {
+  padding: 4rem 0 4.5rem;
+  background: linear-gradient(180deg, var(--bg-soft) 0%, var(--bg-page) 100%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 3.25rem;
+  align-items: center;
+}
+
+.kicker {
+  display: inline-block;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  background: var(--olive-soft);
+  color: var(--olive);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  margin-bottom: 1.15rem;
+}
+
+.split-hero h1 {
+  font-size: clamp(2.6rem, 4.8vw, 4.1rem);
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+
+.split-hero p {
+  font-size: 1.04rem;
+  color: var(--text-muted);
+  margin-bottom: 1.9rem;
+  max-width: 520px;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.25rem;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.hero-stats strong {
+  display: block;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  color: var(--navy);
+}
+
+.hero-stats span {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.hero-media {
+  position: relative;
+}
+
+.hero-photo {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-hover);
+  border: 6px solid #fff;
+}
+
+.hero-float-card {
+  position: absolute;
+  bottom: -18px;
+  left: 24px;
+  background: #fff;
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-hover);
+  border: 1px solid var(--border-light);
+}
+
+.hero-float-card strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--navy);
+}
+
+.hero-float-card span {
+  font-size: 0.8rem;
+  color: var(--olive);
+  font-weight: 600;
+}
+
+/* ---------- Inner Page Header ---------- */
+.page-intro {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-light);
+  padding: 3.75rem 0 3.25rem;
+  text-align: center;
+}
+
+.page-intro h1 {
+  font-size: clamp(2.2rem, 4vw, 3.3rem);
+  margin-bottom: 0.65rem;
+}
+
+.page-intro p {
+  color: var(--text-muted);
+  max-width: 600px;
+  margin-inline: auto;
+  font-size: 1rem;
+}
+
+/* ---------- Sections ---------- */
+.block {
+  padding: 4.5rem 0;
+}
+
+.block-tint {
+  background: var(--bg-soft);
+}
+
+.block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.block-head h2 {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+}
+
+.block-head p {
+  color: var(--text-muted);
+  max-width: 460px;
+  font-size: 0.96rem;
+}
+
+/* ---------- Service Pillars ---------- */
+.pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 1.9rem 1.6rem;
+  box-shadow: var(--shadow-soft);
+  border-top: 4px solid var(--olive);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.pillar-card:nth-child(even) {
+  border-top-color: var(--coral);
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.pillar-num {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--coral);
+  margin-bottom: 0.5rem;
+}
+
+.pillar-card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.pillar-card p {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Culinary Cards ---------- */
+.plate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.75rem;
+}
+
+.plate-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.plate-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.plate-img-box {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+}
+
+.plate-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.plate-card:hover .plate-img-box img {
+  transform: scale(1.05);
+}
+
+.plate-tag {
+  position: absolute;
+  bottom: 0.85rem;
+  left: 0.85rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+
+.plate-tag.veg {
+  color: var(--olive);
+}
+
+.plate-tag.sea {
+  color: var(--coral);
+}
+
+.plate-content {
+  padding: 1.4rem 1.5rem 1.6rem;
+  flex: 1;
+}
+
+.plate-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.45rem;
+}
+
+.plate-row h3 {
+  font-size: 1.38rem;
+}
+
+.price {
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--coral);
+  white-space: nowrap;
+}
+
+.plate-content p {
+  font-size: 0.91rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Menu Lists ---------- */
+.menu-group {
+  margin-bottom: 3.5rem;
+}
+
+.menu-group:last-child {
+  margin-bottom: 0;
+}
+
+.menu-group-head {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.menu-group-head h2 {
+  font-size: 2rem;
+  white-space: nowrap;
+}
+
+.menu-divider {
+  height: 1px;
+  background: var(--border-light);
+  flex: 1;
+}
+
+.menu-rows {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.25rem;
+}
+
+.menu-entry {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.4rem;
+}
+
+.menu-entry-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.menu-entry-top h3 {
+  font-size: 1.25rem;
+}
+
+.menu-entry p {
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Coastal Banner CTA ---------- */
+.coastal-cta {
+  background: var(--navy);
+  color: #eaf1ee;
+  border-radius: var(--radius-lg);
+  padding: 3rem 2.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.coastal-cta h2 {
+  color: #fff;
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  margin-bottom: 0.45rem;
+}
+
+.coastal-cta p {
+  color: #bdd0dc;
+  max-width: 520px;
+}
+
+/* ---------- Team / Administration ---------- */
+.staff-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 1.75rem;
+}
+
+.staff-card {
+  background: var(--bg-white);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.75rem;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  border: 1px solid var(--border-light);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.staff-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.staff-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.35rem;
+}
+
+.staff-monogram {
+  width: 60px;
+  height: 60px;
+  border-radius: 16px;
+  background: var(--olive-soft);
+  color: var(--olive);
+  display: grid;
+  place-items: center;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.staff-card:nth-child(even) .staff-monogram {
+  background: var(--coral-soft);
+  color: var(--coral);
+}
+
+.staff-title {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--olive);
+}
+
+.staff-card h3 {
+  font-size: 1.45rem;
+}
+
+.staff-card p {
+  font-size: 0.91rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Contact Page ---------- */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 2.25rem;
+  align-items: start;
+}
+
+.card-box {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 2.25rem;
+  box-shadow: var(--shadow-soft);
+}
+
+.card-box h2 {
+  font-size: 1.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.card-lead {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 1.65rem;
+}
+
+.detail-stack {
+  list-style: none;
+  display: grid;
+  gap: 1.15rem;
+}
+
+.detail-row {
+  display: flex;
+  gap: 0.95rem;
+  align-items: flex-start;
+  padding: 0.95rem 1.05rem;
+  background: var(--bg-page);
+  border-radius: var(--radius-sm);
+}
+
+.detail-dot {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--coral-soft);
+  color: var(--coral);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  font-size: 1rem;
+}
+
+.detail-row strong {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--navy);
+}
+
+.detail-row span {
+  display: block;
+  font-size: 0.89rem;
+  color: var(--text-muted);
+}
+
+.booking-form {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.38rem;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  padding: 0.74rem 0.92rem;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.93rem;
+  background: var(--bg-page);
+  color: var(--text-main);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus {
+  outline: none;
+  border-color: var(--olive);
+  background: #fff;
+}
+
+.input-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: auto;
+  background: var(--navy);
+  color: #bdd0dc;
+  padding: 2.3rem 0;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.footer-nav a:hover {
+  color: #fff;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero-grid,
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-float-card {
+    position: static;
+    margin-top: 1rem;
+  }
+}

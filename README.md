@@ -13,7 +13,7 @@ Requirement collection.
 Creating the layout using HTML and CSS.
 
 ### Step 3:
-Updating the sample content.
+Updating the sample c
 
 ### Step 4:
 Choose the appropriate style and color scheme.
